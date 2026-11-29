@@ -24,7 +24,7 @@ namespace WhistleWindLobotomyMod.Opponents {
     /// fire_laser
     /// set_idle_phase
     /// </summary>
-    public class OrdealGreenMidnight : OrdealBattleSequencer, IOnSnapshotTakenStoreInteger {
+    public class OrdealGreenMidnight : OrdealBattleSequencer {
         private PlayableCard Helix { get; set; }
         private Animator HelixAnimator;
 
@@ -108,23 +108,21 @@ namespace WhistleWindLobotomyMod.Opponents {
             yield return base.OnOtherCardDie(card, deathSlot, fromCombat, killer);
         }
 
-        public int RetrieveIntegerToStore() {
+        public override int RetrieveIntegerToStore() {
             if (isActive) {
                 wanderingLightCache = wanderingLight.currentSlot;
                 stationaryLightCache = stationaryLight.currentSlot;
             }
-            return -1;
+            return base.RetrieveIntegerToStore();
         }
 
-        public IEnumerator OnReceiveInteger(int value) {
+        public override IEnumerator OnReceiveInteger(int value) {
             if (isActive) {
                 wanderingLight.Initialise(wanderingLightCache);
                 stationaryLight.Initialise(stationaryLightCache);
             }
-            yield break;
+            yield return base.OnReceiveInteger(value);
         }
-
-
 
         private void SelectStartingLaserSlot() {
             int randomIdx = UnityEngine.Random.RandomRangeInt(0, BoardManager.Instance.PlayerSlotsCopy.Count);

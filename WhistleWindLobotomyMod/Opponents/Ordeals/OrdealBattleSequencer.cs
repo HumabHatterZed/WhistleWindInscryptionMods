@@ -6,13 +6,14 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using WhistleWind.AbnormalSigils;
+using WhistleWind.AbnormalSigils.Core;
 using WhistleWind.AbnormalSigils.Core.Helpers;
 using WhistleWind.Core.Helpers;
 using WhistleWindLobotomyMod.Core;
 using EncounterBuilder = DiskCardGame.EncounterBuilder;
 
 namespace WhistleWindLobotomyMod.Opponents {
-    public abstract class OrdealBattleSequencer : LobotomyBattleSequencer {
+    public abstract class OrdealBattleSequencer : LobotomyBattleSequencer, IOnSnapshotTakenStoreInteger {
         public override Opponent.Type BossType => OrdealUtils.OpponentID;
         public override StoryEvent DefeatedStoryEvent => LobotomyPlugin.OrdealDefeated;
 
@@ -282,6 +283,19 @@ namespace WhistleWindLobotomyMod.Opponents {
             }
 
             data.opponentTotem.bottom.effectParams.ability = totemAbility;
+        }
+
+        public virtual int RetrieveIntegerToStore() {
+            return OrdealDisplayConsole.Instance.amountLeft;
+        }
+
+        public virtual IEnumerator OnReceiveInteger(int value) {
+            if (value > 0) {
+                OrdealDisplayConsole.Instance.amountLeft = value;
+                amountKilledThisTurn = 0;
+                OrdealDisplayConsole.Instance.ResetConsoleDisplay();
+                yield break;
+            }
         }
     }
 }
