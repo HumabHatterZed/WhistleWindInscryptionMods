@@ -19,7 +19,7 @@ namespace WhistleWindLobotomyMod {
     public partial class Abilities {
         private static void AddTimeMachine() {
             const string rulebookName = "Time Machine";
-            const string rulebookDescription = "Once per run, choose a card from your deck, then remove it and this card from your deck. End the current battle.";
+            const string rulebookDescription = "Can be used once per run. Choose a card from your deck, then remove it and this card from your deck to end the current battle or phase.";
             const string dialogue = "Close your eyes and count to ten.";
 
             TimeMachine.ID = LobotomyAbilityHelper.CreateActivatedAbility<TimeMachine>(
