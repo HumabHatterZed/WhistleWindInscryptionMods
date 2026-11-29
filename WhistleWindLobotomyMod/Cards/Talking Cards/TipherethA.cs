@@ -84,7 +84,7 @@ namespace WhistleWindLobotomyMod {
         private static void TipherethA() {
             CardManager.New(LobotomyPlugin.pluginPrefix, sephirahTipherethA, "Tiphereth",
                 attack: 1, health: 2, "A foul-mouthed child. She's never seen without her brother.")
-                .SetEnergyCost(3)
+                .SetEnergyCost(2)
                 .AddAbilities(GiftGiver.ID)
                 .AddTraits(LobotomyCardManager.Sephirah)
                 .SetGiftGiverId(Cards.sephirahTipherethB)
