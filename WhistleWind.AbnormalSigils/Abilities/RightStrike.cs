@@ -8,7 +8,7 @@ using WhistleWind.AbnormalSigils.Core.Helpers;
 namespace WhistleWind.AbnormalSigils {
     public partial class AbnormalPlugin {
         private void Ability_RightStrike() {
-            const string rulebookName = "Right-Veering Strike";
+            const string rulebookName = "Rightward Strike";
             const string rulebookDescription = "[creature] will strike the opposing space to the right of the space across from it.";
             RightStrike.ID = AbnormalAbilityHelper.CreateAbility<RightStrike>(
                 "sigilRightStrike",
