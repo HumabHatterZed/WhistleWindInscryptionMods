@@ -16,7 +16,7 @@ namespace WhistleWindLobotomyMod {
         private static void AddGodWhite() {
             AbilityInfo info = ScriptableObject.CreateInstance<AbilityInfo>();
             info.rulebookName = "The God White";
-            info.rulebookDescription = "Activate or at half Health (once): Swipe a Tentacle across the player's side of the board, affecting three spaces on the board based on which side of the board the Tentacle is on.";
+            info.rulebookDescription = "Activate, or at half Health (once): Swipe a Tentacle across the player's side of the board, affecting three spaces on the board based on which side of the board the Tentacle is on.";
             info.powerLevel = 5;
 
             GodWhite.ID = AbilityManager.Add(LobotomyPlugin.pluginGuid, info, typeof(GodWhite), TextureLoader.LoadTextureFromFile("sigilGodWhite.png"))
