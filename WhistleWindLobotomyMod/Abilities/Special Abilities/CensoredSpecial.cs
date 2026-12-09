@@ -25,9 +25,7 @@ namespace WhistleWindLobotomyMod {
             // Creates a minion that has the abilities, tribes, power of the killed card
             CardInfo minion = CardLoader.GetCardByName(Cards.censoredMinion);
 
-            int newAttack = card.Info.baseAttack > 0 ? card.Info.baseAttack - 1 : 0;
-
-            minion.Mods.Add(new(newAttack, 0) {
+            minion.Mods.Add(new(card.Info.baseAttack, 0) {
                 nameReplacement = card.Info.displayedName
             });
 
