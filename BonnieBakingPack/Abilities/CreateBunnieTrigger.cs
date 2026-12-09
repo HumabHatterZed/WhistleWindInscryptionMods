@@ -13,13 +13,14 @@ namespace BonniesBakingPack {
         private List<CardModificationInfo> cardmods;
 
         public override bool TriggerBeforeCards => true;
+        private bool created = false;
         public void Initialise(PlayableCard parent) {
             opponent = parent.OpponentCard;
             cardmods = new(parent.Info.Mods);
             turnCreated = TurnManager.Instance.TurnNumber;
         }
         public override bool RespondsToUpkeep(bool playerUpkeep) {
-            return playerUpkeep != opponent && TurnManager.Instance.TurnNumber > turnCreated;
+            return !created && playerUpkeep != opponent && TurnManager.Instance.TurnNumber > turnCreated;
         }
         public override IEnumerator OnUpkeep(bool playerUpkeep) {
             string infoName = SaveManager.SaveFile.GetSceneAsCardTemple() switch {
@@ -55,9 +56,9 @@ namespace BonniesBakingPack {
                     yield return TextDisplayer.Instance.ShowUntilInput(cardInfo.description);
 
                 ProgressionData.SetCardIntroduced(cardInfo);
-
             }
-            Destroy();
+
+            created = true;
         }
     }
 

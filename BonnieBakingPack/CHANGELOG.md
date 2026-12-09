@@ -1,5 +1,8 @@
 # Plugin GUID: whistlewind.inscryption.bonniesbakingpack
 
+## v1.1.2 - Minor Patch (December 8, 2026)
+- Fixed softlock caused when Bunnie is created during some battles
+
 ## v1.1.1 - Kitchen Cleanup (April 6, 2025)
 - Fixed Magnficus starting decks not working
 - Fixed cards in Magnificus starting deck not having pixel portraits
