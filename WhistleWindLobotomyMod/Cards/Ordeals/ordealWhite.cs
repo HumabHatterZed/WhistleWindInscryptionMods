@@ -26,7 +26,7 @@ namespace WhistleWindLobotomyMod {
             Trait[] traits = new Trait[3] { Trait.Uncuttable, ImmuneToInstaDeath, PriorityMovement };
             CardInfo red2 = CardManager.New(LobotomyPlugin.pluginPrefix, fixerRed2, "Red Fixer",
                 attack: 3, health: 5)
-                .SetEnergyCost(8)
+                .SetEnergyCost(6)
                 .SetPortraits(LobotomyPlugin.ModAssembly, textureName)
                 .AddAbilities(Ability.AllStrike, Piercing.ID, Ability.Transformer, Challenging.ID)
                 .AddAppearances(CardAppearanceBehaviour.Appearance.RedEmission)
@@ -36,8 +36,8 @@ namespace WhistleWindLobotomyMod {
                 .Build();
 
             CardInfo red = CardManager.New(LobotomyPlugin.pluginPrefix, fixerRed, "Red Fixer",
-                attack: 4, health: 5)
-                .SetEnergyCost(8)
+                attack: 3, health: 5)
+                .SetEnergyCost(6)
                 .SetPortraits(LobotomyPlugin.ModAssembly, textureName)
                 .AddAbilities(Ability.Sniper, Piercing.ID, Ability.Transformer, Challenging.ID)
                 .AddAppearances(CardAppearanceBehaviour.Appearance.RedEmission)
@@ -50,7 +50,7 @@ namespace WhistleWindLobotomyMod {
 
             CardInfo white2 = CardManager.New(LobotomyPlugin.pluginPrefix, fixerWhite2, "White Fixer",
                 attack: 0, health: 8)
-                .SetEnergyCost(8)
+                .SetEnergyCost(6)
                 .SetPortraits(LobotomyPlugin.ModAssembly, textureName2)
                 .AddAbilities(InfiniteShield.ID, Reflector.ID, Ability.Transformer, Challenging.ID)
                 .AddAppearances(ForcedWhiteEmission.appearance)
@@ -60,10 +60,10 @@ namespace WhistleWindLobotomyMod {
                 .Build();
 
             CardInfo white = CardManager.New(LobotomyPlugin.pluginPrefix, fixerWhite, "White Fixer",
-                attack: 2, health: 8)
-                .SetEnergyCost(8)
+                attack: 1, health: 8)
+                .SetEnergyCost(6)
                 .SetPortraits(LobotomyPlugin.ModAssembly, textureName3)
-                .AddAbilities(MindStrike.ID, Ability.Sniper, Ability.Transformer, Challenging.ID)
+                .AddAbilities(MindStrike.ID, Ability.TriStrike, Ability.Transformer, Challenging.ID)
                 .AddAppearances(ForcedWhiteEmission.appearance)
                 .AddTribes(TribeAnthropoid)
                 .AddTraits(traits)
@@ -74,10 +74,10 @@ namespace WhistleWindLobotomyMod {
             white2.SetEvolve(white, 1);
 
             CardInfo black2 = CardManager.New(LobotomyPlugin.pluginPrefix, fixerBlack2, "Black Fixer",
-                attack: 3, health: 6)
-                .SetEnergyCost(8)
+                attack: 2, health: 6)
+                .SetEnergyCost(6)
                 .SetPortraits(LobotomyPlugin.ModAssembly, textureName4)
-                .AddAbilities(TeamLeader.ID, Ability.Transformer, Challenging.ID)
+                .AddAbilities(Persecutor.ID, TeamLeader.ID, Ability.Transformer, Challenging.ID)
                 .AddAppearances(ForcedEmission.appearance)
                 .AddTribes(TribeAnthropoid)
                 .AddTraits(traits)
@@ -85,8 +85,8 @@ namespace WhistleWindLobotomyMod {
                 .Build();
 
             CardInfo black = CardManager.New(LobotomyPlugin.pluginPrefix, fixerBlack, "Black Fixer",
-                attack: 3, health: 6)
-                .SetBloodCost(4)
+                attack: 2, health: 6)
+                .SetBloodCost(6)
                 .SetPortraits(LobotomyPlugin.ModAssembly, textureName4)
                 .AddAbilities(Piercing.ID, Driver.ID, Ability.Transformer, Challenging.ID)
                 .AddAppearances(ForcedEmission.appearance)
@@ -98,8 +98,8 @@ namespace WhistleWindLobotomyMod {
             black2.SetEvolve(black, 2);
 
             CardInfo pale = CardManager.New(LobotomyPlugin.pluginPrefix, fixerPale, "Pale Fixer",
-                attack: 3, health: 5)
-                .SetBloodCost(4)
+                attack: 2, health: 7)
+                .SetEnergyCost(6)
                 .SetPortraits(LobotomyPlugin.ModAssembly, textureName5)
                 .AddAbilities(IntenseVolley.ID, Piercing.ID, Persistent.ID, Challenging.ID)
                 .AddAppearances(CardAppearanceBehaviour.Appearance.RedEmission)
