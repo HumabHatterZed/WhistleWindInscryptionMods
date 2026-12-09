@@ -6,12 +6,14 @@ using WhistleWind.Core.Helpers;
 
 namespace WhistleWind.AbnormalSigils {
     public class Prudence : StatusEffectBehaviour, IModifyDamageTaken {
+        public const int MAX_POTENCY = 3;
         public static Ability iconId;
         public static SpecialTriggeredAbility specialAbility;
+        
         public override Ability IconAbility => iconId;
         public override SpecialTriggeredAbility StatusEffect => specialAbility;
 
-
+        public override int MaxPotency => MAX_POTENCY;
         public override List<string> EffectDecalIds() => new();
 
         public bool RespondsToModifyDamageTaken(PlayableCard target, int damage, PlayableCard attacker, int originalDamage) {

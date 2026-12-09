@@ -29,7 +29,7 @@ namespace WhistleWind.AbnormalSigils {
         public override int StartingBonesCost => 1;
         public override bool IsValidTarget(CardSlot slot) {
             // card has less than 3 Prudence
-            return base.IsValidTarget(slot) && slot.Card.GetStatusEffectPotency<Prudence>() < 3;
+            return base.IsValidTarget(slot) && slot.Card.GetStatusEffectPotency<Prudence>() < Prudence.MAX_POTENCY;
         }
 
         public override bool CanActivate() => BoardManager.Instance.CardsOnBoard.Exists(x => IsValidTarget(x.Slot));
