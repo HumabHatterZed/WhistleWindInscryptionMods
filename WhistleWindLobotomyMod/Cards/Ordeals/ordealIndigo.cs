@@ -57,7 +57,7 @@ namespace WhistleWindLobotomyMod {
                 attack: 1, health: 3)
                 .SetBloodCost(2).SetEnergyCost(3)
                 .SetPortraits(LobotomyPlugin.ModAssembly, "sweeperC")
-                .AddAbilities(Bloodfiend.ID, SweeperPersistence.ID, Regenerator.ID)
+                .AddAbilities(Bloodfiend.ID, SweeperPersistence.ID, Protector.ID)
                 .AddAppearances(CardAppearanceBehaviour.Appearance.RedEmission)
                 .AddTribes(TribeAnthropoid)
                 .SetOrdealCard(OrdealType.Indigo)
@@ -90,7 +90,7 @@ namespace WhistleWindLobotomyMod {
                 .Build();
 
             CardManager.New(LobotomyPlugin.pluginPrefix, sweeperF, cardName,
-                attack: 2, health: 2)
+                attack: 1, health: 3)
                 .SetBloodCost(2).SetEnergyCost(3)
                 .SetPortraits(LobotomyPlugin.ModAssembly, "sweeperF")
                 .AddAbilities(Bloodfiend.ID, SweeperPersistence.ID, Ability.Sentry)
