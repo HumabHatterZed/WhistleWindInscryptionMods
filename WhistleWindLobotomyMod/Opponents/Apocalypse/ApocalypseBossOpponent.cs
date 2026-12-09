@@ -351,7 +351,7 @@ namespace WhistleWindLobotomyMod.Opponents.Apocalypse {
             TotemAbilitiesWhitelist.Add(Ability.Strafe);
             TotemAbilitiesWhitelist.Add(NimbleFoot.ID);
             TotemAbilitiesWhitelist.Add(Scorching.ID);
-            TotemAbilitiesWhitelist.Add(ThickSkin.ID);
+            //TotemAbilitiesWhitelist.Add(ThickSkin.ID);
         }
         public override void SetSceneEffectsShown(bool showEffects) {
             if (showEffects) {
