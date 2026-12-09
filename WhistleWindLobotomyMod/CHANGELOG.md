@@ -47,6 +47,7 @@
 ### 🃏 Cards
 - Adjusted formatting of certain cards' names to be more legible
 - Reformatted talking cards' dialogue to be more in-line with how vanilla talking cards speak
+- 'Exodia' cards: table effects are now reset whenever one of these cards dies rather than persisting till end of battle
 - <span style='color:#2084A0'>1.76 MHz: now belongs to the Mechanical tribe
 - Adult Who Tells Lies: reworked stats from 1/5 -> 3/3
 - Adult Who Tells Lies: changed unlock condition to consider cards on the board -and- in the hand
@@ -63,13 +64,14 @@
 - Big and Will Be Bad Wolf: reworked to 2/1; Blood Lust; 2 Blood
 - <span style='color:#DE6080'>Binah: Reduced Health from 5 -> 3
 - Blue Star: reworked all formes to be 3/3, 3 Blood
-- CENSORED: Reworked to 4/1; Bloodfiend; 2 Blood
+- CENSORED: Reworked to 4/6
 - CENSORED: cards created by special ability now only inherit killed cards' Power, cost 2 Bones
 - CENSORED: updated 'learn' dialogue to hint towards existence of special ability
 - Don't Touch Me: updated artwork
 - <span style='color:#DE6080'>Don't Touch Me: no longer belongs to the Mechanical tribe
 - Dream of a Black Swan: Reworked from 2/5 -> 4/4
 - Der Freischütz: reworked from 2/2, Sniper, Persistent, 2 Blood -> 1/2, Gun For Hire, Persistent, 1 Blood
+- Fairy Festival: increased Health from 1 -> 2
 - Funeral of the Dead Butterflies: rebalanced from 1/3; 2 Blood -> 1/1; 1 Blood
 - Funeral of the Dead Butterflies: now belongs to the Undead temple (Act 2)
 - Gebura: rebalanced to from 3/5, 3 Blood -> 2/3, 2 Blood
@@ -98,12 +100,14 @@
 - Ppodae & Evolution: replaced artwork
 - Red Riding Hooded Mercenary: reworked to 1/2; Gun For Hire; 1 Blood
 - Sephirah: all cards now blink slower
+- Scarecrow Searching for Wisdom: Increase Power from 1 -> 2
 - Shelter from the 27th of March: Replaced Repulsive with Ethereal
 - Silent Girl: Now has Remorse special ability due to reworking of Persecutor sigil
 - The Adult Who Tells Lies: changed upgrades given to requisite summoning cards during special event
 - The Dreaming Current: Increased Health from 2 -> 3, now possesses Nimble-Footed and Barreler
 - The Road Home: no longer summons Scaredy Cat when played if a Scaredy Cat is already in play/in the owner's possession
 - The Servant of Wrath: special ability now triggers when 2 adjacent allies die instead of 1
+- <span style='color:#2084A0'>Tiphereth A: reduced play cost from 3 Energy -> 2 Energy
 - <span style='color:#DE6080'>Tiphereth B: replaced Unkillable with Broken Samsara
 - <span style='color:#DE6080'>Skeleton Shrimp: increased play cost from free -> 5 Bones
 - Yin: now belongs to the Divine tribe

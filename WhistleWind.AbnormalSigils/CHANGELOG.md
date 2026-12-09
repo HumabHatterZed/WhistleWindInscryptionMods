@@ -37,6 +37,8 @@
 - Renamed Greedy Healing to Malignant Regeneration
 - Renamed Gift Giver sigil to Gift-Laden
 - Renamed Spore Mold Creature to Spore Mold Beast
+- Renamed Left-Veering Strike to Leftward Strike
+- Renamed Right-Veering Strike to Rightward Strike
 - Changed icons for Conductor sigil
 - Changed icons for Barreler sigil
 - Changed Lonely sigil's icons
@@ -66,7 +68,6 @@
 - Barreler sigil no longer displaces cards
 - Piercing sigil now implements IShieldPreventedDamage
 - Haste gained from High Strung is now applied on each player's turn rather than on round's end
-- Creature Retrieval now only uses a card's base Bones cost without accounting for cost modifiers due to intended consequences
 ### 🩹 Bug fixes
 - Fixed CardMetaCategories not working
 - Fixed status effects not rendering above merged sigils
@@ -77,12 +78,11 @@
 - Fixed Witness not working at all
 - Fixed Follow the Leader affecting Pelt and Terrain cards
 - Fixed Queen Nest triggering from Pelt and Terrain cards
-- Fixed Right-Veering Strike behaving like Left-Veering Strike
+- Fixed Rightward Strike behaving like Leftward Strike
 - Fixed interaction with Recall Creature where Nettles would retain sigils when replayed
 - Fixed Worms status effect not letting Infested cards attack the right-most ally card
 - Fixed Bitter Enemies sigil using an incorrect description
 - Fixed Alchemist sigil breaking in Act 2 when trying to activate after the deck is exhausted
-- Fixed Creature Retrieval interacting strangely with recalled cards that cost Bones
 - Fixed False Throne altering persistent CardModificationInfos
 - Fixed Haste gained from High Strung being inconsistent on when it's removed from the card
 - Fixed Worms status effect not targeting correctly when on cards with Omni Strike or other multi-strike sigils
@@ -91,15 +91,14 @@
 - Fixed learned ability dialogue not triggering
 - Fixed Spiderling not having Fledgling
 - Fixed incorrect descriptions, missing words, etc.
+- Fixed Creature Retrieval interacting strangely with recalled cards that cost Bones
+- Fixed cards recalled with Creature Retrieval behaving like they have their original cost
+- Fixed cards recalled with Creature Retrieval not having the correct replay cost
 ### ⚖️ Balancing
 - Modified logic for opponent activated sigils to be based on sigil power level - stronger sigils are less likely to be triggered each turn
 - Binding Strike - reduced powerlevel from 2 -> 1
-- Bloodfiend - healing is now capped at 2 above the card's max health
-- Bloodfiend - no longer triggers against Terrain and Pelt cards
-- Bloodfiend - reduced powerlevel from 3 -> 2
-- Bloodletter - healing is now capped at 2 above the card's max health
-- Bloodletter - no longer triggers against Terrain and Pelt cards
-- Bloodletter - reduced powerlevel from 4 -> 3
+- Bloodfiend - reworked; now triggers on kill and regains 2 Health
+- Bloodletter - reduced powerlevel from 4 -> 1
 - Copycat - can now copy the Moon and Limoncello
 - Copycat - now gains +1 Power when it fails to copy a card - this is removed when it successfully copies a card
 - Corrector - modified stat formula to more closely follow Daniel Mullin's (in-game values should be the same or higher)
@@ -127,6 +126,9 @@
 - Persecutor - summoned cards are now considered Terrain, have 1 Health
 - Persistent - no longer affects face down cards
 - Piercing - now affects face down cards
+- Protector - no longer reduces taken damage below 1
+- Protector - no longer stacks
+- Prudence - max stacks now hard capped at 3
 - Punisher - now activates on card death instead of on taking damage
 - Recall Creature - Recalled Fecundity cards now lose Fecundity in KCM/Ascension mode
 - Recall Creature - Totem no longer triggers on recalled cards
@@ -135,11 +137,12 @@
 - Rightful Heir - Increased initial activation cost from 1 Bone -> 2 Bones
 - Ruler of Frost - targeting cards now requires an additional 2 Bones - empty spaces still cost 2 Bones to target
 - Ruler of Frost - kill effect no longer affects Terrain and Pelt cards
-- Thick Skin - now only reduces damage from cards; null sources no longer trigger damage reduction
-- Thick Skin - no longer modular
-- Witness - reduced activation cost from 2 Bones -> 1 Bone
+- Thick Skin - now reduces all damage to 1
+- Thick Skin - no longer stacks
+- Scrambler - chance to give Power when scrambling changed to a flat 50%
 - Spores - increased powerlevel from -1 -> 0
 - Sporogenic - reduced powerlevel from 2 -> 0
+- Witness - reduced activation cost from 2 Bones -> 1 Bone
 - Worms - Infested cards now deprioritise Terrain and Pelt cards when targeting
 - Worms - increased powerlevel from -2 -> -1
 - Worms - no longer affects cards with Made of Stone
