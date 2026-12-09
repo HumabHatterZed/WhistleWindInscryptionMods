@@ -696,22 +696,16 @@ namespace WhistleWindLobotomyMod.Opponents.Apocalypse {
             // if dealt 5+ damage in a single attack, gain shielding and increase reactive difficulty
             if (amount > 4 && !attacker.HasStatusEffect<Enchanted>()) {
                 CardModificationInfo skinMod = BossCard.TemporaryMods.Find(x => x.singletonId == "ReactiveSkin");
-                bool alreadyReacted = skinMod != null;
+                if ((amount > 8 || damageTakenThisTurn > 9) && skinMod == null) {
 
-                if (!alreadyReacted) {
-                    skinMod = new() {
+                    skinMod = new(ThickSkin.ID) {
                         singletonId = "ReactiveSkin",
                         nonCopyable = true,
                         fromCardMerge = true
                     };
-                }
-                for (int i = 0; i < amount / 5; i++)
-                    skinMod.AddAbilities(ThickSkin.ID);
 
-                if (alreadyReacted)
-                    BossCard.OnStatsChanged();
-                else
                     BossCard.AddTemporaryMod(skinMod);
+                }
 
                 yield return DialogueHelper.PlayDialogueEvent("ApocalypseBossReactiveSkin");
                 yield return IncreaseReactiveDifficulty(amount / 5);
