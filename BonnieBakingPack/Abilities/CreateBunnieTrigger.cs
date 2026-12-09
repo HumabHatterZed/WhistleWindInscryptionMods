@@ -18,6 +18,7 @@ namespace BonniesBakingPack {
             opponent = parent.OpponentCard;
             cardmods = new(parent.Info.Mods);
             turnCreated = TurnManager.Instance.TurnNumber;
+            created = false;
         }
         public override bool RespondsToUpkeep(bool playerUpkeep) {
             return !created && playerUpkeep != opponent && TurnManager.Instance.TurnNumber > turnCreated;

@@ -51,7 +51,10 @@ namespace BonniesBakingPack {
             yield return new WaitForSeconds(0.2f);
             yield return ShimmyCardOutOfHere(card.transform, moveLeft, card.OpponentCard);
 
-            slot.gameObject.AddComponent<CreateBunnieTrigger>().Initialise(card);
+            CreateBunnieTrigger trigger = TurnManager.Instance.Opponent.gameObject.GetComponent<CreateBunnieTrigger>();
+            trigger ??= TurnManager.Instance.Opponent.gameObject.AddComponent<CreateBunnieTrigger>();
+            trigger.Initialise(card);
+            
             card.UnassignFromSlot();
             slot.StartCoroutine(card.DestroyWhenStackIsClear());
         }

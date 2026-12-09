@@ -339,7 +339,7 @@ namespace BonniesBakingPack {
         public const string pluginPrefixM = "bbp_magnificus";
 
         public const string pluginName = "Bonnie's Baking Pack";
-        private const string pluginVersion = "1.1.1";
+        private const string pluginVersion = "1.1.3";
     }
 
     internal static class Extensions {

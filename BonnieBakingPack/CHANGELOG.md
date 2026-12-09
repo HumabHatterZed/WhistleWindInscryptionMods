@@ -1,5 +1,9 @@
 # Plugin GUID: whistlewind.inscryption.bonniesbakingpack
 
+## v1.1.3 - Minor Patch 2 (December 9, 2026)
+- Fixed Bunnie trigger not being destroyed correctly
+- Update plugin version shown in console
+
 ## v1.1.2 - Minor Patch (December 8, 2026)
 - Fixed softlock caused when Bunnie is created during some battles
 
