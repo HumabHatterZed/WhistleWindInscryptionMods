@@ -104,14 +104,13 @@ namespace WhistleWind.AbnormalSigils {
             int randomSeed = base.GetRandomSeed();
 
             while (oldTotal > 0) {
-                // 33% of giving Power
-                if (oldTotal > 1 && SeededRandom.Value(randomSeed++) <= 0.4f) {
+                oldTotal--;
+                if (oldTotal > 0 && SeededRandom.Bool(randomSeed++)) {
                     stats[0]++;
-                    oldTotal -= 2;
+                    oldTotal --;
                 }
                 else {
                     stats[1]++;
-                    oldTotal--;
                 }
             }
 
