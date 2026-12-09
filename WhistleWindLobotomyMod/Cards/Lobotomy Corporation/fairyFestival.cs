@@ -14,7 +14,7 @@ namespace WhistleWindLobotomyMod {
         private static void FairyFestival_F0483() {
             string textureName = "fairyFestival";
             CardManager.New(LobotomyPlugin.pluginPrefix, fairyFestival, "Fairy Festival",
-                attack: 1, health: 1, "Everything will be peaceful while you're under the fairies' care.")
+                attack: 1, health: 2, "Everything will be peaceful while you're under the fairies' care.")
                 .SetBloodCost(1)
                 .SetPortraits(LobotomyPlugin.ModAssembly, textureName)
                 .AddAbilities(Bloodfiend.ID)
