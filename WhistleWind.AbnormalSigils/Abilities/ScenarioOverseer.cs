@@ -18,12 +18,12 @@ namespace WhistleWind.AbnormalSigils {
     public partial class AbnormalPlugin {
         private static void Ability_ScenarioOverseer() {
             const string rulebookName = "Scenario Overseer";
-            const string rulebookDescription = "While this card is in your hand: At the start of your turn, you may either take a snapshot of the board or close 2 Energy Cells to revert the board to a stored snapshot. This sigil is unusable for 2 turns after reverting the board.";
+            const string rulebookDescription = "At the start of your turn while this card in your hand, you may either take a photo of the board or close 3 Energy Cells to revert the board to a stored photograph's state.";
             const string dialogue = "You would use my own tools against me?";
             ScenarioOverseer.ID = AbnormalAbilityHelper.CreateAbility<ScenarioOverseer>(
                 "sigilOneTrueBook",
                 rulebookName, rulebookDescription, dialogue, powerLevel: 5,
-                modular: false, opponent: false, canStack: false)
+                modular: false, opponent: false, canStack: false, special: true)
                 .Id;
         }
     }
@@ -32,7 +32,7 @@ namespace WhistleWind.AbnormalSigils {
         public static Ability ID { get; internal set; }
         public override Ability Ability => ID;
 
-        public const int RESTORE_COST = 2;
+        public const int RESTORE_SNAPSHOT_COST = 3;
 
         private AngelaSnapshotManager snapshotManager;
         private AngelaSnapshotUI snapshotUI;
@@ -56,35 +56,39 @@ namespace WhistleWind.AbnormalSigils {
 
             // don't trigger if the player has no energy on upkeep for whatever reason
             yield return base.PreSuccessfulTriggerSequence();
-
-            if (this.snapshotManager.turnsToUse == 0) {
-                yield return TakeSnapshot();
-                yield return base.LearnAbility(0.5f);
-            }
-            else {
-                this.snapshotManager.turnsToUse--;
-            }
+            yield return TakeSnapshot();
+            yield return base.LearnAbility(0.5f);
+            //if (this.snapshotManager.turnsToUse == 0) {
+            //    yield return TakeSnapshot();
+            //    yield return base.LearnAbility(0.5f);
+            //}
+            //else {
+            //    this.snapshotManager.turnsToUse--;
+            //}
         }
 
         // modified version of vanilla method to account for missing Act 3 stuff
         private IEnumerator TakeSnapshot() {
+            EyelidMaskEffect eyelidMaskEffect = Singleton<UIManager>.Instance.Effects.GetEffect<EyelidMaskEffect>();
+            ScreenColorEffect screenColorEffect = Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>();
+            
             Singleton<InteractionCursor>.Instance.InteractionDisabled = true;
             yield return new WaitForSeconds(0.1f);
 
-            Singleton<UIManager>.Instance.Effects.GetEffect<EyelidMaskEffect>().SetIntensity(1f, 0.075f);
-            Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetColor(GameColors.Instance.nearBlack);
-            Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetIntensity(1f, 20f);
+            eyelidMaskEffect.SetIntensity(1f, 0.075f);
+            screenColorEffect.SetColor(GameColors.Instance.nearBlack);
+            screenColorEffect.SetIntensity(1f, 20f);
             yield return new WaitForSeconds(0.2f);
-            Singleton<UIManager>.Instance.Effects.GetEffect<EyelidMaskEffect>().SetIntensity(0f, 0f);
-            Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetIntensity(0f, float.MaxValue);
+            eyelidMaskEffect.SetIntensity(0f, 0f);
+            screenColorEffect.SetIntensity(0f, float.MaxValue);
 
             Singleton<CameraEffects>.Instance.SetColorCorrectionEnabled(ccEnabled: true);
 
             Singleton<ViewManager>.Instance.SwitchToView(View.Board, immediate: true);
             CustomCoroutine.FlickerSequence(delegate {
-                Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetIntensity(0f, float.MaxValue);
+                screenColorEffect.SetIntensity(0f, float.MaxValue);
             }, delegate {
-                Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetIntensity(1f, float.MaxValue);
+                screenColorEffect.SetIntensity(1f, float.MaxValue);
             }, startOn: true, endOn: true, 0.05f, 2);
             Singleton<ViewManager>.Instance.Controller.SwitchToControlMode(ViewController.ControlMode.PhotographerDrone, immediate: true);
             Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
@@ -128,23 +132,23 @@ namespace WhistleWind.AbnormalSigils {
             AudioController.Instance.SetLoopVolume(0.2f, 0.5f, 0, cancelOtherFades: false);
 
             Singleton<CameraEffects>.Instance.SetColorCorrectionEnabled(ccEnabled: false);
-            Singleton<UIManager>.Instance.Effects.GetEffect<EyelidMaskEffect>().SetIntensity(1f, 0f);
-            Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetColor(GameColors.Instance.nearBlack);
-            Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetIntensity(1f, float.MaxValue);
+            eyelidMaskEffect.SetIntensity(1f, 0f);
+            screenColorEffect.SetColor(GameColors.Instance.nearBlack);
+            screenColorEffect.SetIntensity(1f, float.MaxValue);
             Singleton<CameraEffects>.Instance.TweenBlur(3f, 0f);
             Singleton<ViewManager>.Instance.SwitchToView(View.PhotographerDroneView, immediate: true);
             yield return new WaitForEndOfFrame();
             Singleton<ViewManager>.Instance.SwitchToView(View.Default);
-            Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetIntensity(0f, 15f);
-            Singleton<UIManager>.Instance.Effects.GetEffect<EyelidMaskEffect>().SetIntensity(0f, 0.2f);
+            screenColorEffect.SetIntensity(0f, 15f);
+            eyelidMaskEffect.SetIntensity(0f, 0.2f);
             yield return new WaitForSeconds(0.4f);
             Singleton<ViewManager>.Instance.Controller.SwitchToControlMode(ViewController.ControlMode.CardGameDefault);
             Singleton<InteractionCursor>.Instance.InteractionDisabled = false;
-            yield return Singleton<UIManager>.Instance.Effects.GetEffect<EyelidMaskEffect>().Blink(delegate {
+            yield return eyelidMaskEffect.Blink(delegate {
                 Singleton<CameraEffects>.Instance.TweenBlur(1.5f, 0f);
             });
             yield return new WaitForSeconds(0.05f);
-            yield return Singleton<UIManager>.Instance.Effects.GetEffect<EyelidMaskEffect>().Blink(delegate {
+            yield return eyelidMaskEffect.Blink(delegate {
                 Singleton<CameraEffects>.Instance.TweenBlur(0f, 0f);
             }, 1.25f);
 
@@ -193,24 +197,33 @@ namespace WhistleWind.AbnormalSigils {
         }
 
         public void OnSnapshotPressed() {
-            this.SetButtonsEnabled(buttonsEnabled: false);
-            base.StartCoroutine(this.TakeSnapshotSequence());
-            AudioController.Instance.PlaySound2D("photodrone_take_photo");
+            if (ResourcesManager.Instance.PlayerEnergy > 0) {
+                this.SetButtonsEnabled(buttonsEnabled: false);
+                base.StartCoroutine(this.TakeSnapshotSequence());
+                AudioController.Instance.PlaySound2D("photodrone_take_photo");
+            }
+            else {
+                DisplayErrorText(this.noEnergyText);
+            }
         }
 
         public void OnRestoreSnapshotPressed() {
-            Text errorText = this.noSnapshotText;
             if (this.snapshotManager.HasSnapshot) {
-                if (ResourcesManager.Instance.PlayerMaxEnergy >= ScenarioOverseer.RESTORE_COST) {
+                if (ResourcesManager.Instance.PlayerMaxEnergy >= ScenarioOverseer.RESTORE_SNAPSHOT_COST) {
                     this.SetButtonsEnabled(buttonsEnabled: false);
                     base.StartCoroutine(this.RestoreSnapshotSequence());
                     AudioController.Instance.PlaySound2D("photodrone_restore_photo");
-                    return;
                 }
                 else {
-                    errorText = this.noEnergyText;
+                    DisplayErrorText(this.noEnergyText);
                 }
             }
+            else {
+                DisplayErrorText(this.noSnapshotText);
+            }
+        }
+
+        private void DisplayErrorText(Text errorText) {
             AudioController.Instance.PlaySound2D("glitch");
             Singleton<UIManager>.Instance.Effects.GetEffect<ScreenGlitchEffect>().SetIntensity(1f, 0.2f);
             CustomCoroutine.FlickerSequence(delegate {
@@ -246,15 +259,17 @@ namespace WhistleWind.AbnormalSigils {
         }
 
         private IEnumerator TakeSnapshotSequence() {
-            Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetColor(GameColors.Instance.nearWhite);
-            Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetIntensity(1f, float.MaxValue);
-            this.uiParent.SetActive(value: false);
+            ScreenColorEffect screenColorEffect = Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>();
             PhotographerSnapshotManager.SnapshotSubject subject = PhotographerSnapshotManager.SnapshotSubject.Board;
 
+            screenColorEffect.SetColor(GameColors.Instance.nearWhite);
+            screenColorEffect.SetIntensity(1f, float.MaxValue);
+            this.uiParent.SetActive(value: false);
+            
             this.snapshotManager.TakeSnapshot(subject);
             yield return new WaitForEndOfFrame();
             yield return new WaitForEndOfFrame();
-            Singleton<UIManager>.Instance.Effects.GetEffect<ScreenColorEffect>().SetIntensity(0f, 4f);
+            screenColorEffect.SetIntensity(0f, 4f);
             this.UpdateScreenshotImage();
             this.largeScreenshot.SetActive(value: true);
             this.largeScreenshotImage.sprite = this.screenshotImage.sprite;
@@ -265,7 +280,7 @@ namespace WhistleWind.AbnormalSigils {
         }
 
         private IEnumerator RestoreSnapshotSequence() {
-            yield return ResourcesManager.Instance.RemoveMaxEnergy(2);
+            yield return ResourcesManager.Instance.RemoveMaxEnergy(ScenarioOverseer.RESTORE_SNAPSHOT_COST);
             this.uiParent.SetActive(value: false);
             this.snapshotManager.RevertToCurrentSnapshot();
             this.snapshotManager.ClearSnapshot();
@@ -275,7 +290,7 @@ namespace WhistleWind.AbnormalSigils {
                 yield return DialogueHelper.PlayDialogueEvent("ScenarioOverseerFail");
             }
             this.CompletedInteraction = true;
-            this.snapshotManager.turnsToUse = 2;
+            //this.snapshotManager.turnsToUse = 2;
         }
     }
 
@@ -291,7 +306,7 @@ namespace WhistleWind.AbnormalSigils {
         private int? specialSequencerValue = null;
         public bool snapshotFailed = false;
 
-        public int turnsToUse = 0;
+        //public int turnsToUse = 0;
 
         public new void TakeSnapshot(SnapshotSubject subject) {
             playerSlotMods.Clear();
@@ -346,7 +361,7 @@ namespace WhistleWind.AbnormalSigils {
             playerSlotModValues.Clear();
             opponentSlotModValues.Clear();
             specialSequencerValue = null;
-            turnsToUse = 2;
+            //turnsToUse = 2;
         }
         private IEnumerator ApplySlotState(
             BoardState.SlotState slotState, CardSlot slot,
