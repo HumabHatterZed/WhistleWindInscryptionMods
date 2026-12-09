@@ -8,7 +8,7 @@ namespace WhistleWind.AbnormalSigils {
     public partial class AbnormalPlugin {
         private void Ability_InfiniteShield() {
             const string rulebookName = "Impregnable";
-            const string rulebookDescription = "[creature] cannot be damaged. When this card is struck, all cards behave as if this card took damage.";
+            const string rulebookDescription = "Prevent all damage dealt to this card. All cards behave as if this card took damage.";
             InfiniteShield.ID = AbnormalAbilityHelper.CreateAbility<InfiniteShield>(
                 "sigilInfiniteShield",
                 rulebookName, rulebookDescription, powerLevel: 5,
