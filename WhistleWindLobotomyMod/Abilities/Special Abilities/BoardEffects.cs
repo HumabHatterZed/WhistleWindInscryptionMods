@@ -23,6 +23,12 @@ namespace WhistleWindLobotomyMod {
 
             yield break;
         }
+        public override bool RespondsToDie(bool wasSacrifice, PlayableCard killer) => !SaveManager.SaveFile.IsPart2;
+        public override IEnumerator OnDie(bool wasSacrifice, PlayableCard killer) {
+            AudioController.Instance.RestartLoop(0);
+            TableVisualEffectsManager.Instance.ResetTableColors();
+            yield break;
+        }
         public static IEnumerator ApocalypseTableEffects() {
             ApocalypseBossUtils.ChangeTableColours();
             yield return ThumpTable();
