@@ -42,9 +42,8 @@ namespace WhistleWindLobotomyMod {
 
         private static void FillPage(RuleBookPage page, string pageId, object[] otherArgs) {
             if (page is ItemPage itemPage) {
-                string name = pageId.Replace("wstl:Ordeals_", "");
-                Tuple<RuleBookPageInfo, string, string, Sprite> mechanic = NewOrdealPages.FirstOrDefault(x => x.Item2 == name);
-                string description = mechanic.Item3.Replace("[X]", UpdateDynamicOrdealPages(name));
+                Tuple<RuleBookPageInfo, string, string, Sprite> mechanic = NewOrdealPages.FirstOrDefault(x => x.Item2 == pageId);
+                string description = mechanic.Item3.Replace("[X]", UpdateDynamicOrdealPages(pageId));
                 itemPage.nameTextMesh.text = mechanic.Item2;
                 itemPage.descriptionTextMesh.text = description;
                 itemPage.iconRenderer.sprite = mechanic.Item4;
@@ -52,9 +51,7 @@ namespace WhistleWindLobotomyMod {
         }
 
         private static RuleBookPageInfo CreateNewPage(string name, string description, Sprite texture) {
-            RuleBookPageInfo pageInfo = new() {
-                pageId = "wstl:Ordeals_" + name
-            };
+            RuleBookPageInfo pageInfo = RuleBookManager.CreateNewPageInfo(name);
             NewOrdealPages.Add(new(pageInfo, name, description, texture));
             return pageInfo;
         }
