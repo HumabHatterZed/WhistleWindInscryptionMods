@@ -12,9 +12,7 @@ namespace WhistleWindLobotomyMod {
                 TextureLoader.LoadTextureFromFile("boonRoseIcon.png", LobotomyPlugin.ModAssembly),
                 TextureLoader.LoadTextureFromFile("boonRoseBackground.png", LobotomyPlugin.ModAssembly),
                 stackable: false,
-                appearInLeshyTrials: false)
-                .AddRuleBookCategories(AbilityMetaCategory.Part1Rulebook)
-                .AddInkSplatterPrefab(false);
+                appearInLeshyTrials: false);
         }
     }
 }
