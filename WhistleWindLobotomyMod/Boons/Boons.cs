@@ -1,5 +1,6 @@
 ﻿using DiskCardGame;
 using InscryptionAPI.Boons;
+using InscryptionAPI.RuleBook;
 using WhistleWind.Core.Helpers;
 
 namespace WhistleWindLobotomyMod {
@@ -11,7 +12,9 @@ namespace WhistleWindLobotomyMod {
                 TextureLoader.LoadTextureFromFile("boonRoseIcon.png", LobotomyPlugin.ModAssembly),
                 TextureLoader.LoadTextureFromFile("boonRoseBackground.png", LobotomyPlugin.ModAssembly),
                 stackable: false,
-                appearInLeshyTrials: false);
+                appearInLeshyTrials: false)
+                .AddRuleBookCategories(AbilityMetaCategory.Part1Rulebook)
+                .AddInkSplatterPrefab(false);
         }
     }
 }

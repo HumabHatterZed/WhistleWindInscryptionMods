@@ -1,5 +1,7 @@
 ﻿using DiskCardGame;
 using System.Collections;
+using System.Linq;
+using UnityEngine;
 using WhistleWind.AbnormalSigils;
 using WhistleWind.AbnormalSigils.StatusEffects;
 
@@ -23,6 +25,16 @@ namespace ModDebuggingMod {
         public static Ability ability;
         public override Ability Ability => ability;
 
+        public override bool RespondsToDrawn() {
+            return true;
+        }
+        public override IEnumerator OnDrawn() {
+            //Debug.Log(Resources.LoadAll<GameObject>("Prefabs/RuleBook/PageContent").First(x => x.name == "InkSplatter_1") != null);
+            //Debug.Log(Resources.LoadAll<GameObject>("Prefabs/RuleBook/PageContent/Additive").Count());
+            //Debug.Log(ResourceBank.Get<GameObject>("Prefabs/RuleBook/PageContent/Additive/InkSplatter_1") != null);
+            //Debug.Log(ResourceBank.Get<GameObject>("Prefabs/RuleBook/PageContent/Additive/SafePassword") != null);
+            yield break;
+        }
         public override bool RespondsToDealDamage(int amount, PlayableCard target) {
             return true;
         }
