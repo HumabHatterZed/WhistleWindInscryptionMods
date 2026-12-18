@@ -8,6 +8,7 @@ using InscryptionAPI.Regions;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using UnityEngine;
 using WhistleWind.Core.Helpers;
 using WhistleWindLobotomyMod;
 using static InscryptionAPI.Encounters.EncounterManager;
@@ -54,6 +55,12 @@ namespace ModDebuggingMod {
             });
 
             Logger.LogInfo($"{pluginName} loaded.");
+        }
+
+        private void ValidateResourceNames(string pathName) {
+            foreach (var o in Resources.LoadAll(pathName)) {
+                Debug.Log($"{pathName}/{o.name}");
+            }
         }
 
         private void ModifyCardList() {
